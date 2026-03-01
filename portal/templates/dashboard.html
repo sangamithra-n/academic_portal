@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+    <h4 class="mb-4">Your Academic Requests</h4>
+
+    <table class="table table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Approved File</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req.title }}</td>
+
+                <!-- Status Badge -->
+                <td>
+                    {% if req.status == 'Approved' %}
+                        <span class="badge bg-success">Approved</span>
+                    {% elif req.status == 'Rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ req.submitted_at|date:"d M Y H:i" }}</td>
+
+                <!-- File Download -->
+                <td>
+                    {% if req.approved_file %}
+                        <a href="{{ req.approved_file.url }}" 
+                           class="btn btn-success btn-sm"
+                           target="_blank">
+                           Download
+                        </a>
+                    {% else %}
+                        <span class="text-muted">Not Available</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No requests submitted yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

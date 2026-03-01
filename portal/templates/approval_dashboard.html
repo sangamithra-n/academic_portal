@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+    <h4>Office Staff Panel</h4>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Student</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in requests %}
+            <tr>
+                <td>{{ req.student.username }}</td>
+                <td>{{ req.title }}</td>
+                <td>{{ req.status }}</td>
+                <td>
+                    <a href="{% url 'upload_file' req.id %}" class="btn btn-primary btn-sm">
+                        Upload File
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

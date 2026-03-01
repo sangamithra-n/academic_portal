@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Student Dashboard</h3>
+<a href="{% url 'request_form' %}" class="btn btn-primary mb-3">New Request</a>
+
+<table class="table">
+<tr>
+<th>Title</th>
+<th>Status</th>
+<th>File</th>
+</tr>
+
+{% for req in requests %}
+<tr>
+<td>{{ req.title }}</td>
+<td>{{ req.status }}</td>
+<td>
+{% if req.approved_file %}
+<a href="{{ req.approved_file.url }}" class="btn btn-success btn-sm">Download</a>
+{% else %}-{% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

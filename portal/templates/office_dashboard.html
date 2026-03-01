@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Office Dashboard</h3>
+
+<table class="table">
+<tr>
+<th>Student</th>
+<th>Title</th>
+<th>Upload</th>
+</tr>
+
+{% for req in requests %}
+<tr>
+<td>{{ req.student.username }}</td>
+<td>{{ req.title }}</td>
+<td>
+<a href="{% url 'upload_file' req.id %}" class="btn btn-primary btn-sm">Upload File</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

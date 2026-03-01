@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Class Mam Dashboard</h3>
+
+<table class="table">
+<tr>
+<th>Student</th>
+<th>Title</th>
+<th>Action</th>
+</tr>
+
+{% for req in requests %}
+<tr>
+<td>{{ req.student.username }}</td>
+<td>{{ req.title }}</td>
+<td>
+<a href="{% url 'approve_request' req.id %}" class="btn btn-success btn-sm">Approve</a>
+<a href="{% url 'reject_request' req.id %}" class="btn btn-danger btn-sm">Reject</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

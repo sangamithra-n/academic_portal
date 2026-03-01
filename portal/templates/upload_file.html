@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4">
+    <h4>Upload Approved File</h4>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="file" class="form-control mb-3" required>
+        <button type="submit" class="btn btn-success">Upload & Approve</button>
+    </form>
+</div>
+
+{% endblock %}
